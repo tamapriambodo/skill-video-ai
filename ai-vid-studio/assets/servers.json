@@ -1,0 +1,71 @@
+{
+  "openmontage_local": {
+    "command": "@HOME@/.local/share/ai-vid/montage-env/bin/python",
+    "args": [
+      "@HOME@/.local/share/ai-vid/montage_local.py"
+    ],
+    "env": {
+      "PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+    },
+    "startup_timeout_sec": 40,
+    "tool_timeout_sec": 600
+  },
+  "nodetool_local": {
+    "command": "/opt/homebrew/bin/node",
+    "args": [
+      "@HOME@/.local/share/ai-vid/node-runtime/node_modules/@nodetool-ai/cli-mcp/dist/nodetool.js",
+      "serve"
+    ],
+    "env": {
+      "PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+    },
+    "enabled_tools": [
+      "upload_asset",
+      "download_asset",
+      "list_nodes",
+      "search_nodes",
+      "get_node_info",
+      "inspect_packs",
+      "view_image",
+      "list_directory"
+    ],
+    "startup_timeout_sec": 60,
+    "tool_timeout_sec": 300
+  },
+  "blender": {
+    "command": "@HOME@/.codex/blender-tools/node_modules/.bin/rust-blender-mcp",
+    "args": [
+      "--exec",
+      "guarded"
+    ]
+  },
+  "grease-pencil": {
+    "command": "@HOME@/.codex/anime-tools/grease/bin/blender-mcp-server",
+    "env": {
+      "BLENDER_EXECUTABLE": "/Applications/Blender.app/Contents/MacOS/Blender",
+      "BLENDER_MCP_LIVE_SESSION": "0"
+    }
+  },
+  "krita": {
+    "command": "@HOME@/.codex/anime-tools/env/bin/python",
+    "args": [
+      "@HOME@/.codex/anime-tools/krita-mcp/mcp_server.py"
+    ]
+  },
+  "opentoonz": {
+    "command": "@HOME@/.codex/anime-tools/env/bin/opentoonz-mcp",
+    "env": {
+      "OPENTOONZ_STUFF": "@HOME@/.codex/anime-tools/ot-stuff",
+      "OTMCP_WORK": "@HOME@/.codex/anime-tools/ot-work"
+    }
+  },
+  "cubism": {
+    "command": "@HOME@/.codex/anime-tools/env/bin/python",
+    "args": [
+      "@HOME@/.codex/anime-tools/cubism-mcp/cubism_mcp.py"
+    ],
+    "env": {
+      "NO_PROXY": "localhost,127.0.0.1"
+    }
+  }
+}
