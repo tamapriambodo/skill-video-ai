@@ -1,0 +1,22 @@
+#!/bin/bash
+set -eu
+root=$(cd "$(dirname "$0")" && pwd)
+export HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 PYTORCH_ENABLE_MPS_FALLBACK=1
+case "${1:-}" in
+  ui) exec "$root/comfy-env/bin/python" "$root/ComfyUI/main.py" --offline --listen 127.0.0.1 --disable-all-custom-nodes --preview-method none ;;
+  align)
+    kit="$HOME/.codex/3dv-repo/kit/audio"
+    models=("$root"/speech-models/models--Systran--faster-whisper-small/snapshots/*)
+    export ASR_MODEL="${models[0]}"
+    if [[ -e words.json || -e asr_proc.json ]]; then
+      echo "Archive existing timing files first" >&2
+      exit 1
+    fi
+    "$root/voice-env/bin/python" "$kit/asr.py" vo_proc.wav asr_proc.json "${2:-id}" script.txt
+    exec "$root/voice-env/bin/python" "$kit/align.py" "${2:-id}" ;;
+  speak) runtime=tts-env ;;
+  transcribe) runtime=voice-env ;;
+  image) runtime=comfy-env ;;
+  *) echo "Usage: studio ui | align [id|en] | speak TEXT WAV [--voice M1] | transcribe AUDIO JSON | image PROMPT PNG"; exit 2 ;;
+esac
+exec "$root/$runtime/bin/python" "$root/studio.py" "$@"
