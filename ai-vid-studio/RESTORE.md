@@ -1,4 +1,4 @@
-# AI VID Studio • versi 1.0
+# AI VID Studio • RAISCOVERY Shorts Production V2
 
 ## Impor
 

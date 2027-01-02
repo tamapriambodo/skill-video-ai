@@ -1,4 +1,4 @@
 interface:
   display_name: "AI VID Studio"
-  short_description: "Produksi animasi YouTube lokal dalam bahasa Indonesia dan Inggris"
-  default_prompt: "Gunakan $ai-vid-studio untuk menyiapkan proyek animasi YouTube lokal versi Indonesia dan Inggris."
+  short_description: "RAISCOVERY Shorts Production V2 dengan narasi English"
+  default_prompt: "Gunakan $ai-vid-studio untuk new-project dengan standar RAISCOVERY Shorts Production V2."
